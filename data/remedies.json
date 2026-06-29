@@ -1,0 +1,360 @@
+{
+  "__default__": {
+    "display_name": "Unknown Disease",
+    "is_healthy": false,
+    "crop": "Unknown",
+    "pathogen": "Unknown",
+    "symptoms": "Abnormal discoloration or lesions observed on leaf surface.",
+    "treatment": ["Consult a local agricultural expert for diagnosis.", "Apply broad-spectrum fungicide as precaution."],
+    "cultural": ["Remove and destroy affected plant material.", "Improve field drainage and air circulation."],
+    "precautions": ["Avoid working in wet fields to prevent spread.", "Sanitize tools between plants."],
+    "severity": "Unknown"
+  },
+  "Tomato_Early_blight": {
+    "display_name": "Tomato Early Blight",
+    "is_healthy": false,
+    "crop": "Tomato",
+    "pathogen": "Alternaria solani (Fungus)",
+    "symptoms": "Dark brown concentric ring spots (target-board pattern) on older lower leaves. Yellow halo surrounds lesions. Severe infection causes defoliation.",
+    "treatment": [
+      "Apply Mancozeb 75% WP @ 2.5 g/L water every 7–10 days.",
+      "Apply Chlorothalonil 75% WP @ 2.0 g/L water as alternating spray.",
+      "Use Azoxystrobin 23% SC @ 1 mL/L for systemic control.",
+      "Copper oxychloride 50% WP @ 3 g/L as protective spray."
+    ],
+    "cultural": [
+      "Practice 2-year crop rotation with non-solanaceous crops.",
+      "Remove and destroy infected plant debris after harvest.",
+      "Stake plants to improve air circulation and reduce humidity.",
+      "Use disease-free certified seeds and resistant varieties."
+    ],
+    "precautions": [
+      "Avoid overhead irrigation — use drip irrigation instead.",
+      "Apply fungicides early morning or evening to reduce evaporation.",
+      "Do not exceed recommended doses to avoid phytotoxicity.",
+      "Maintain harvest interval (PHI) of 7–14 days after chemical application."
+    ],
+    "severity": "Moderate"
+  },
+  "Tomato_Late_blight": {
+    "display_name": "Tomato Late Blight",
+    "is_healthy": false,
+    "crop": "Tomato",
+    "pathogen": "Phytophthora infestans (Oomycete)",
+    "symptoms": "Water-soaked, greasy gray-green lesions on leaves. White fuzzy sporulation on undersides in humid conditions. Rapid brown-black necrosis. Fruits show brown firm rot.",
+    "treatment": [
+      "Apply Metalaxyl + Mancozeb (Ridomil Gold) @ 2.5 g/L immediately.",
+      "Dimethomorph 50% WP @ 1 g/L as curative treatment.",
+      "Fenamidone 10% + Mancozeb 50% WG @ 3 g/L.",
+      "Cymoxanil 8% + Mancozeb 64% WP @ 2.5 g/L as preventive spray."
+    ],
+    "cultural": [
+      "Destroy infected plants and fruits immediately — do not compost.",
+      "Avoid planting near potato fields (shared host).",
+      "Use raised beds to improve drainage.",
+      "Plant resistant varieties (e.g., Mountain Merit, Defiant)."
+    ],
+    "precautions": [
+      "Disease spreads explosively in cool (15–20°C) humid (>90% RH) conditions — act within 24 hours of detection.",
+      "Rotate fungicide classes to prevent resistance.",
+      "Never leave infected crop residue in field.",
+      "PHI: 3–14 days depending on chemical used."
+    ],
+    "severity": "High"
+  },
+  "Tomato_Leaf_Mold": {
+    "display_name": "Tomato Leaf Mold",
+    "is_healthy": false,
+    "crop": "Tomato",
+    "pathogen": "Passalora fulva / Cladosporium fulvum (Fungus)",
+    "symptoms": "Pale greenish-yellow spots on upper leaf surface. Olive-green to brown velvety mold growth on lower surface. Affected leaves curl upward, wither and drop.",
+    "treatment": [
+      "Apply Chlorothalonil 75% WP @ 2 g/L every 7 days.",
+      "Propiconazole 25% EC @ 1 mL/L for systemic control.",
+      "Tebuconazole 25.9% EC @ 1 mL/L as curative spray."
+    ],
+    "cultural": [
+      "Maintain greenhouse relative humidity below 85%.",
+      "Increase ventilation and plant spacing.",
+      "Remove lower infected leaves promptly."
+    ],
+    "precautions": [
+      "Disease thrives in humid greenhouse conditions — monitor humidity daily.",
+      "Avoid wetting foliage during irrigation.",
+      "PHI: 7 days after last application."
+    ],
+    "severity": "Moderate"
+  },
+  "Tomato_Yellow_Leaf_Curl_Virus": {
+    "display_name": "Tomato Yellow Leaf Curl Virus",
+    "is_healthy": false,
+    "crop": "Tomato",
+    "pathogen": "Tomato yellow leaf curl virus — TYLCV (Begomovirus, Whitefly-transmitted)",
+    "symptoms": "Upward cupping and yellowing (chlorosis) of young leaves. Stunted plant growth. Flowers drop before fruit set. Severe yield losses (up to 100% if infection occurs early).",
+    "treatment": [
+      "No cure once infected — remove and destroy affected plants immediately.",
+      "Control whitefly vector: Imidacloprid 17.8% SL @ 0.5 mL/L as soil drench.",
+      "Thiamethoxam 25% WG @ 0.3 g/L as foliar spray for whitefly.",
+      "Spinosad 45% SC @ 0.5 mL/L as alternating insecticide."
+    ],
+    "cultural": [
+      "Plant only certified virus-free seedlings.",
+      "Use silver/reflective mulch to repel whiteflies.",
+      "Install 40-mesh insect-proof nets in nurseries.",
+      "Grow resistant/tolerant varieties: TY variants, Shanty, Tyking."
+    ],
+    "precautions": [
+      "Roguing (removal of infected plants) must be done early and promptly.",
+      "Disinfect hands and tools after handling infected material.",
+      "Monitor whitefly populations twice weekly.",
+      "Maintain weed-free field margins to eliminate virus reservoir hosts."
+    ],
+    "severity": "High"
+  },
+  "Potato_Early_blight": {
+    "display_name": "Potato Early Blight",
+    "is_healthy": false,
+    "crop": "Potato",
+    "pathogen": "Alternaria solani (Fungus)",
+    "symptoms": "Dark brown angular lesions with concentric rings on older leaves. Lesions surrounded by yellow chlorotic areas. Premature leaf drop reduces photosynthetic area and yield.",
+    "treatment": [
+      "Apply Mancozeb 75% WP @ 2 g/L at 10-day intervals.",
+      "Azoxystrobin 23% SC @ 1 mL/L for early-stage control.",
+      "Tebuconazole 25.9% EC @ 1 mL/L as curative spray.",
+      "Copper hydroxide 77% WP @ 3 g/L as protective spray."
+    ],
+    "cultural": [
+      "Plant certified disease-free seed tubers.",
+      "Practice 3-year crop rotation.",
+      "Destroy volunteer potato plants.",
+      "Ensure balanced nitrogen fertilization — excessive N promotes disease."
+    ],
+    "precautions": [
+      "Begin fungicide program when plants reach 15–20 cm height.",
+      "Do not harvest during wet conditions.",
+      "Allow foliage to completely die back before harvest.",
+      "PHI: 7–14 days after last spray."
+    ],
+    "severity": "Moderate"
+  },
+  "Potato_Late_blight": {
+    "display_name": "Potato Late Blight",
+    "is_healthy": false,
+    "crop": "Potato",
+    "pathogen": "Phytophthora infestans (Oomycete)",
+    "symptoms": "Pale water-soaked lesions on leaf edges that turn brown-black. White sporulation on undersides in humid conditions. Rapid canopy collapse ('blight'). Tubers show reddish-brown dry rot.",
+    "treatment": [
+      "Apply Metalaxyl + Mancozeb @ 2.5 g/L at first sign.",
+      "Dimethomorph 50% WP @ 1 g/L as curative treatment.",
+      "Propamocarb HCl 72.2% SL @ 2 mL/L for systemic action.",
+      "Fosetyl-Al 80% WP @ 2.5 g/L as preventive spray."
+    ],
+    "cultural": [
+      "Use certified blight-resistant varieties (Kufri Jyoti, Kufri Badshah).",
+      "Destroy all infected haulm before harvest.",
+      "Avoid irrigation 2 weeks before harvest.",
+      "Store tubers in cool dry conditions after cure."
+    ],
+    "precautions": [
+      "Monitor weather: high risk when temp 10–24°C + RH > 75% for 48 hr.",
+      "Apply preventive fungicides before conducive weather arrives.",
+      "Late blight can spread 1 km/day in favourable conditions — act fast.",
+      "PHI: 7 days minimum."
+    ],
+    "severity": "High"
+  },
+  "Apple_scab": {
+    "display_name": "Apple Scab",
+    "is_healthy": false,
+    "crop": "Apple",
+    "pathogen": "Venturia inaequalis (Fungus)",
+    "symptoms": "Olive-green to black velvety scab lesions on leaves and fruit. Leaves may curl and drop. Fruit lesions cause cracking, misshapen fruit, and unmarketable produce.",
+    "treatment": [
+      "Apply Captan 50% WP @ 2.5 g/L at green tip stage.",
+      "Myclobutanil 10% WP @ 1 g/L for post-infection control.",
+      "Dodine 65% WP @ 0.8 g/L as protective spray.",
+      "Tebuconazole 25.9% EC @ 1 mL/L as curative spray."
+    ],
+    "cultural": [
+      "Rake and destroy fallen leaves — primary inoculum source.",
+      "Prune to open tree canopy for better air circulation.",
+      "Use resistant varieties: Prima, Liberty, Enterprise.",
+      "Apply urea on fallen leaves in autumn to accelerate decomposition."
+    ],
+    "precautions": [
+      "Critical infection periods: bud break to 2 weeks after petal fall.",
+      "Use scab forecast models (Mills table) to time sprays.",
+      "Rotate fungicide classes to prevent resistance development.",
+      "PHI: 1–7 days depending on product."
+    ],
+    "severity": "Moderate"
+  },
+  "Apple_Black_rot": {
+    "display_name": "Apple Black Rot",
+    "is_healthy": false,
+    "crop": "Apple",
+    "pathogen": "Botryosphaeria obtusa (Fungus)",
+    "symptoms": "Purple spots on leaves enlarging to brown lesions with purple margins (frog-eye leaf spot). Fruit rot begins as small purple spots expanding to rotted areas. Cankers on bark ooze amber gum.",
+    "treatment": [
+      "Apply Captan 50% WP @ 2 g/L at petal fall through cover sprays.",
+      "Thiophanate-methyl 70% WP @ 1.5 g/L for systemic control.",
+      "Ziram 76% WG @ 3 g/L as protective spray.",
+      "Copper sulfate 50% WP @ 2 g/L as dormant spray."
+    ],
+    "cultural": [
+      "Prune out and destroy all dead wood and cankers.",
+      "Remove mummified fruit from trees and ground.",
+      "Improve air circulation through proper training systems.",
+      "Protect wounds from pruning with wound sealant."
+    ],
+    "precautions": [
+      "Fungus overwinters in mummified fruits and cankers — sanitation is critical.",
+      "Avoid mechanical injury to bark and fruit.",
+      "Begin spray program at pink stage and continue until harvest.",
+      "PHI: 7–14 days."
+    ],
+    "severity": "Moderate"
+  },
+  "Corn_Common_rust": {
+    "display_name": "Corn Common Rust",
+    "is_healthy": false,
+    "crop": "Corn (Maize)",
+    "pathogen": "Puccinia sorghi (Fungus — Obligate Biotroph)",
+    "symptoms": "Small circular to elongated powdery brick-red pustules on both leaf surfaces. Pustules turn dark brown-black at maturity. Severe infection causes yellow/brown leaves and premature death.",
+    "treatment": [
+      "Apply Propiconazole 25% EC @ 1 mL/L at pustule appearance.",
+      "Azoxystrobin 23% SC @ 1 mL/L as preventive foliar spray.",
+      "Tebuconazole 25.9% EC @ 1 mL/L for established infections.",
+      "Mancozeb 75% WP @ 2 g/L as protective spray."
+    ],
+    "cultural": [
+      "Plant certified rust-resistant hybrids — most modern hybrids have Rp genes.",
+      "Avoid late planting which increases disease exposure duration.",
+      "Do not plant susceptible sweet corn near field corn.",
+      "Destroy volunteer corn plants and grass weed hosts."
+    ],
+    "precautions": [
+      "Rust spreads via wind-blown urediniospores — monitor entire field.",
+      "Fungicide sprays are most effective before tasseling.",
+      "Economic threshold: >5% leaf area infected before tasseling.",
+      "PHI: 14–30 days depending on product."
+    ],
+    "severity": "Moderate"
+  },
+  "Corn_Northern_Leaf_Blight": {
+    "display_name": "Corn Northern Leaf Blight",
+    "is_healthy": false,
+    "crop": "Corn (Maize)",
+    "pathogen": "Exserohilum turcicum (Fungus)",
+    "symptoms": "Long (5–15 cm) cigar-shaped tan to grayish-green lesions on leaves. Dark olive sporulation in center of lesions in humid conditions. Severe infection destroys large leaf area before silking.",
+    "treatment": [
+      "Apply Propiconazole 25% EC @ 1 mL/L at first lesion appearance.",
+      "Pyraclostrobin 23.6% EC @ 1 mL/L for broad-spectrum control.",
+      "Azoxystrobin + Propiconazole combination for resistance management.",
+      "Mancozeb 75% WP @ 2.5 g/L as preventive spray."
+    ],
+    "cultural": [
+      "Plant resistant hybrids with Ht1 or Ht2 resistance genes.",
+      "Till under infected crop debris or rotate to non-host crop.",
+      "Optimize plant spacing to reduce canopy humidity.",
+      "Avoid excessive nitrogen application which increases susceptibility."
+    ],
+    "precautions": [
+      "Disease is most damaging when infection occurs before silking.",
+      "Cool wet weather (18–27°C, prolonged leaf wetness) favours disease.",
+      "Fungicide applications after silking have limited economic benefit.",
+      "PHI: 14–28 days."
+    ],
+    "severity": "Moderate to High"
+  },
+  "Grape_Black_rot": {
+    "display_name": "Grape Black Rot",
+    "is_healthy": false,
+    "crop": "Grape",
+    "pathogen": "Guignardia bidwellii (Fungus)",
+    "symptoms": "Small reddish-brown circular spots on leaves with dark borders. Infected berries initially turn brown then shrivel into hard black mummified 'raisins'. Shoot and tendril lesions possible.",
+    "treatment": [
+      "Apply Myclobutanil 10% WP @ 1 g/L from bud break through veraison.",
+      "Mancozeb 75% WP @ 2 g/L as protective spray every 10 days.",
+      "Tebuconazole 25.9% EC @ 1 mL/L for established infections.",
+      "Captan 50% WP @ 2.5 g/L as alternating spray."
+    ],
+    "cultural": [
+      "Remove and destroy all mummified berries and infected canes.",
+      "Train vines to improve air circulation.",
+      "Practice spur or cane pruning to expose canopy to sunlight.",
+      "Weed under vines to reduce humidity at berry level."
+    ],
+    "precautions": [
+      "Critical infection period: 3 weeks before through 3 weeks after bloom.",
+      "Spray program must begin at budbreak.",
+      "Mummies are primary inoculum — complete removal is essential.",
+      "PHI: 7–30 days depending on product and country regulations."
+    ],
+    "severity": "High"
+  },
+  "Tomato_healthy": {
+    "display_name": "Tomato — Healthy",
+    "is_healthy": true,
+    "crop": "Tomato",
+    "pathogen": "None detected",
+    "symptoms": "No disease symptoms present. Leaf shows normal green coloration, intact margins, and healthy tissue.",
+    "treatment": ["No treatment required."],
+    "cultural": [
+      "Continue regular monitoring every 3–5 days.",
+      "Maintain balanced NPK fertilization.",
+      "Practice preventive fungicide program during high-risk weather.",
+      "Ensure adequate plant spacing for air circulation."
+    ],
+    "precautions": [
+      "Monitor for early signs of disease — early detection is critical.",
+      "Continue proper irrigation management.",
+      "Maintain scouting records for future reference."
+    ],
+    "severity": "None"
+  },
+  "Potato_healthy": {
+    "display_name": "Potato — Healthy",
+    "is_healthy": true,
+    "crop": "Potato",
+    "pathogen": "None detected",
+    "symptoms": "No disease symptoms. Leaf appears normal with no lesions, discoloration, or abnormal growth.",
+    "treatment": ["No treatment required."],
+    "cultural": ["Continue monitoring and standard agronomic practices."],
+    "precautions": ["Monitor weekly during high-risk weather periods."],
+    "severity": "None"
+  },
+  "Apple_healthy": {
+    "display_name": "Apple — Healthy",
+    "is_healthy": true,
+    "crop": "Apple",
+    "pathogen": "None detected",
+    "symptoms": "No disease symptoms. Normal leaf appearance.",
+    "treatment": ["No treatment required."],
+    "cultural": ["Continue monitoring and standard orchard management."],
+    "precautions": ["Continue scouting program during critical periods."],
+    "severity": "None"
+  },
+  "Corn_healthy": {
+    "display_name": "Corn — Healthy",
+    "is_healthy": true,
+    "crop": "Corn (Maize)",
+    "pathogen": "None detected",
+    "symptoms": "No disease symptoms. Normal leaf appearance.",
+    "treatment": ["No treatment required."],
+    "cultural": ["Continue monitoring and standard field management."],
+    "precautions": ["Monitor at regular intervals especially during humid weather."],
+    "severity": "None"
+  },
+  "Grape_healthy": {
+    "display_name": "Grape — Healthy",
+    "is_healthy": true,
+    "crop": "Grape",
+    "pathogen": "None detected",
+    "symptoms": "No disease symptoms. Normal leaf appearance.",
+    "treatment": ["No treatment required."],
+    "cultural": ["Continue monitoring and standard vineyard management."],
+    "precautions": ["Continue scouting during bloom and berry development."],
+    "severity": "None"
+  }
+}

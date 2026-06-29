@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+venv/
+env/
+.env
+data/agri.db
+data/uploads/*
+uploads/*
+*.log
+.DS_Store
+.idea/
+model/plant_disease.h5

@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>CP-SAS — Smart Agriculture Dashboard</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}"/>
+<!-- Chart.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<!-- Chart.js adapter for time scales -->
+<script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════
+     SIDEBAR NAV
+══════════════════════════════════════════════════════════ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <span class="brand-icon">🌱</span>
+    <div class="brand-text">
+      <span class="brand-title">CP-SAS</span>
+      <span class="brand-sub">Smart Agriculture</span>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <a href="#" class="nav-item active" data-panel="disease">
+      <span class="nav-icon">🔬</span><span class="nav-label">Disease Detection</span>
+    </a>
+    <a href="#" class="nav-item" data-panel="sensors">
+      <span class="nav-icon">📊</span><span class="nav-label">Sensor Monitoring</span>
+    </a>
+    <a href="#" class="nav-item" data-panel="irrigation">
+      <span class="nav-icon">💧</span><span class="nav-label">Irrigation Control</span>
+    </a>
+    <a href="#" class="nav-item" data-panel="status">
+      <span class="nav-icon">🖥</span><span class="nav-label">System Status</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-status">
+    <div class="status-dot-row">
+      <span class="dot" id="dot-api"></span>
+      <span class="status-label">Flask API</span>
+    </div>
+    <div class="status-dot-row">
+      <span class="dot" id="dot-iot"></span>
+      <span class="status-label">IoT Device</span>
+    </div>
+    <div class="status-dot-row">
+      <span class="dot" id="dot-model"></span>
+      <span class="status-label">AI Model</span>
+    </div>
+  </div>
+</aside>
+
+<!-- ══════════════════════════════════════════════════════════
+     MAIN CONTENT
+══════════════════════════════════════════════════════════ -->
+<main class="main-content">
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+    <div class="topbar-title" id="panelTitle">Disease Detection</div>
+    <div class="topbar-right">
+      <div class="live-badge" id="liveBadge">
+        <span class="pulse-dot"></span>LIVE
+      </div>
+      <div class="server-time" id="serverTime">--:--:--</div>
+    </div>
+  </header>
+
+  <!-- PANELS -->
+  <div class="panels-container">
+
+    <!-- ══════════════════════════════════════════════
+         PANEL 1 : DISEASE DETECTION
+    ══════════════════════════════════════════════ -->
+    <section class="panel active" id="panel-disease">
+
+      <div class="panel-row">
+        <!-- Upload card -->
+        <div class="card upload-card" id="uploadCard">
+          <div class="card-header">
+            <span class="card-icon">📷</span>
+            <h3>Leaf Image Upload</h3>
+          </div>
+
+          <div class="drop-zone" id="dropZone">
+            <div class="drop-inner" id="dropInner">
+              <div class="drop-icon">🍃</div>
+              <p class="drop-primary">Drag & drop a leaf image here</p>
+              <p class="drop-secondary">or</p>
+              <label class="btn btn-primary" for="fileInput">Browse Files</label>
+              <input type="file" id="fileInput" accept="image/*" hidden/>
+              <p class="drop-hint">PNG · JPG · WEBP · BMP — up to 16 MB</p>
+            </div>
+            <div class="drop-preview hidden" id="dropPreview">
+              <img id="previewImg" src="" alt="Preview"/>
+              <div class="preview-info">
+                <span id="previewName" class="file-name"></span>
+                <button class="btn btn-sm btn-outline" id="clearImg">✕ Clear</button>
+              </div>
+            </div>
+          </div>
+
+          <button class="btn btn-primary btn-full" id="analyzeBtn">
+            <span class="btn-icon">🔍</span> Analyse Leaf
+          </button>
+
+          <!-- Loading overlay -->
+          <div class="loading-overlay hidden" id="loadingOverlay">
+            <div class="spinner"></div>
+            <p>Running DenseNet121 inference…</p>
+          </div>
+        </div>
+
+        <!-- Result card -->
+        <div class="card result-card" id="resultCard">
+          <div class="card-header">
+            <span class="card-icon">🧬</span>
+            <h3>Detection Result</h3>
+            <span class="proc-time hidden" id="procTime"></span>
+          </div>
+
+          <!-- Placeholder -->
+          <div class="result-placeholder" id="resultPlaceholder">
+            <div class="placeholder-icon">🌿</div>
+            <p>Upload a leaf image and click <strong>Analyse</strong> to get results.</p>
+          </div>
+
+          <!-- Actual result (hidden until inference) -->
+          <div class="result-content hidden" id="resultContent">
+            <div class="disease-header" id="diseaseHeader">
+              <div class="disease-badge" id="diseaseBadge"></div>
+              <div class="disease-info">
+                <h2 id="diseaseName"></h2>
+                <div class="disease-meta">
+                  <span class="meta-tag" id="cropTag"></span>
+                  <span class="meta-tag severity" id="severityTag"></span>
+                  <span class="meta-tag" id="pathogenTag"></span>
+                </div>
+              </div>
+              <div class="confidence-ring" id="confRing">
+                <svg viewBox="0 0 80 80">
+                  <circle cx="40" cy="40" r="34" class="ring-bg"/>
+                  <circle cx="40" cy="40" r="34" class="ring-fg" id="confCircle"/>
+                </svg>
+                <div class="conf-value" id="confValue"></div>
+              </div>
+            </div>
+
+            <!-- Top-5 mini bar chart -->
+<!--            <div class="top5-section">-->
+<!--              <h4>Top-5 Predictions</h4>-->
+<!--              <canvas id="top5Chart" height="120"></canvas>-->
+<!--            </div>-->
+            <div id="aiRemedyContainer" class="ai-remedy-box"></div>
+          </div>
+        </div>
+      </div>
+
+
+
+      <!-- Remedy section -->
+      <div class="card remedy-card hidden" id="remedyCard">
+        <div class="remedy-tabs">
+          <button class="rem-tab active" data-tab="symptoms">🔍 Symptoms</button>
+          <button class="rem-tab" data-tab="treatment">💊 Treatment</button>
+          <button class="rem-tab" data-tab="cultural">🌾 Cultural Practices</button>
+          <button class="rem-tab" data-tab="precautions">⚠ Precautions</button>
+        </div>
+        <div class="remedy-body">
+          <div class="rem-panel active" id="tab-symptoms"></div>
+          <div class="rem-panel hidden" id="tab-treatment"></div>
+          <div class="rem-panel hidden" id="tab-cultural"></div>
+          <div class="rem-panel hidden" id="tab-precautions"></div>
+        </div>
+      </div>
+
+      <!-- Recent detections table -->
+      <div class="card" id="recentDetCard">
+        <div class="card-header">
+          <span class="card-icon">📋</span>
+          <h3>Recent Detections</h3>
+          <button class="btn btn-sm btn-outline" id="refreshDet">↻ Refresh</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="detTable">
+            <thead><tr><th>Time</th><th>Disease</th><th>Confidence</th><th>Crop</th></tr></thead>
+            <tbody id="detTableBody"><tr><td colspan="4" class="empty-row">No detections yet</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════
+         PANEL 2 : SENSOR MONITORING
+    ══════════════════════════════════════════════ -->
+    <section class="panel hidden" id="panel-sensors">
+
+      <!-- Gauge row -->
+      <div class="gauge-row">
+        <div class="gauge-card" id="gc-moisture">
+          <div class="gauge-label">Soil Moisture</div>
+          <div class="gauge-value" id="gv-moisture">—</div>
+          <div class="gauge-unit">%</div>
+          <div class="gauge-bar-wrap"><div class="gauge-bar" id="gb-moisture"></div></div>
+          <div class="gauge-status" id="gs-moisture">—</div>
+        </div>
+        <div class="gauge-card" id="gc-temp">
+          <div class="gauge-label">Temperature</div>
+          <div class="gauge-value" id="gv-temp">—</div>
+          <div class="gauge-unit">°C</div>
+          <div class="gauge-bar-wrap"><div class="gauge-bar" id="gb-temp"></div></div>
+          <div class="gauge-status" id="gs-temp">—</div>
+        </div>
+        <div class="gauge-card" id="gc-humidity">
+          <div class="gauge-label">Humidity</div>
+          <div class="gauge-value" id="gv-humidity">—</div>
+          <div class="gauge-unit">% RH</div>
+          <div class="gauge-bar-wrap"><div class="gauge-bar" id="gb-humidity"></div></div>
+          <div class="gauge-status" id="gs-humidity">—</div>
+        </div>
+        <div class="gauge-card gauge-irr" id="gc-irr">
+          <div class="gauge-label">Irrigation</div>
+          <div class="irr-status-icon" id="irrIcon">💧</div>
+          <div class="gauge-value" id="gv-irr">—</div>
+          <div class="gauge-status" id="gs-irr">—</div>
+        </div>
+      </div>
+
+      <!-- Window selector -->
+      <div class="window-bar">
+        <span class="window-label">Time Window:</span>
+        <div class="window-btns">
+          <button class="win-btn" data-win="1h">1H</button>
+          <button class="win-btn active" data-win="6h">6H</button>
+          <button class="win-btn" data-win="24h">24H</button>
+          <button class="win-btn" data-win="7d">7D</button>
+        </div>
+        <span class="last-update" id="lastUpdate">Last update: —</span>
+      </div>
+
+      <!-- Charts -->
+      <div class="card chart-card">
+        <div class="card-header"><span class="card-icon">💧</span><h3>Soil Moisture (%)</h3></div>
+        <canvas id="moistureChart" height="80"></canvas>
+      </div>
+      <div class="panel-row chart-row">
+        <div class="card chart-card">
+          <div class="card-header"><span class="card-icon">🌡</span><h3>Temperature (°C)</h3></div>
+          <canvas id="tempChart" height="80"></canvas>
+        </div>
+        <div class="card chart-card">
+          <div class="card-header"><span class="card-icon">💦</span><h3>Humidity (% RH)</h3></div>
+          <canvas id="humChart" height="80"></canvas>
+        </div>
+      </div>
+
+      <!-- 24h stats table -->
+      <div class="card">
+        <div class="card-header"><span class="card-icon">📈</span><h3>24-Hour Statistics</h3></div>
+        <div class="stats-grid" id="statsGrid">
+          <div class="stat-cell"><div class="stat-lbl">Moisture Min</div><div class="stat-val" id="st-mMin">—</div></div>
+          <div class="stat-cell"><div class="stat-lbl">Moisture Max</div><div class="stat-val" id="st-mMax">—</div></div>
+          <div class="stat-cell"><div class="stat-lbl">Moisture Avg</div><div class="stat-val" id="st-mAvg">—</div></div>
+          <div class="stat-cell"><div class="stat-lbl">Temp Min</div><div class="stat-val" id="st-tMin">—</div></div>
+          <div class="stat-cell"><div class="stat-lbl">Temp Max</div><div class="stat-val" id="st-tMax">—</div></div>
+          <div class="stat-cell"><div class="stat-lbl">Temp Avg</div><div class="stat-val" id="st-tAvg">—</div></div>
+          <div class="stat-cell"><div class="stat-lbl">Humidity Min</div><div class="stat-val" id="st-hMin">—</div></div>
+          <div class="stat-cell"><div class="stat-lbl">Humidity Max</div><div class="stat-val" id="st-hMax">—</div></div>
+          <div class="stat-cell"><div class="stat-lbl">Humidity Avg</div><div class="stat-val" id="st-hAvg">—</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════
+         PANEL 3 : IRRIGATION CONTROL
+    ══════════════════════════════════════════════ -->
+    <section class="panel hidden" id="panel-irrigation">
+
+      <div class="panel-row">
+
+        <!-- Status card -->
+        <div class="card irr-status-card">
+          <div class="card-header"><span class="card-icon">💧</span><h3>Pump Status</h3></div>
+          <div class="pump-display" id="pumpDisplay">
+            <div class="pump-icon" id="pumpIcon">💧</div>
+            <div class="pump-label" id="pumpLabel">—</div>
+            <div class="pump-mode" id="pumpMode">—</div>
+          </div>
+          <div class="irr-meta">
+            <div class="meta-row"><span>Last changed:</span><span id="lastChanged">—</span></div>
+            <div class="meta-row"><span>Current moisture:</span><span id="currMoisture">—</span></div>
+            <div class="meta-row"><span>Current temp:</span><span id="currTemp">—</span></div>
+          </div>
+        </div>
+
+        <!-- Control card -->
+        <div class="card irr-control-card">
+          <div class="card-header"><span class="card-icon">🎛</span><h3>Manual Controls</h3></div>
+
+          <div class="mode-toggle">
+            <span class="mode-label">Mode:</span>
+            <div class="toggle-group">
+              <button class="toggle-btn active" id="btnAuto" data-cmd="AUTO">⚙ AUTO</button>
+              <button class="toggle-btn" id="btnManual" data-cmd="MANUAL">🖐 MANUAL</button>
+            </div>
+          </div>
+
+          <div class="manual-btns" id="manualBtns">
+            <button class="btn btn-success btn-lg" id="btnForceOn" disabled>
+              <span>🟢</span> Force Pump ON
+            </button>
+            <button class="btn btn-danger btn-lg" id="btnForceOff" disabled>
+              <span>🔴</span> Force Pump OFF
+            </button>
+          </div>
+
+          <div class="threshold-section">
+            <h4>Threshold Configuration</h4>
+            <div class="threshold-row">
+              <label>Irrigation ON below (%)</label>
+              <input type="number" id="threshLow" value="30" min="5" max="80" step="1"/>
+            </div>
+            <div class="threshold-row">
+              <label>Irrigation OFF above (%)</label>
+              <input type="number" id="threshHigh" value="60" min="20" max="95" step="1"/>
+            </div>
+            <div class="threshold-row">
+              <label>Temp lockout above (°C)</label>
+              <input type="number" id="threshTemp" value="40" min="25" max="55" step="1"/>
+            </div>
+            <button class="btn btn-primary btn-full" id="applyThresh">Apply Thresholds</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Irrigation event history -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-icon">📋</span><h3>Irrigation Event History</h3>
+          <button class="btn btn-sm btn-outline" id="refreshEvents">↻ Refresh</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="eventsTable">
+            <thead><tr><th>Time</th><th>Event</th><th>Source</th><th>Moisture</th><th>Temp</th><th>Duration</th></tr></thead>
+            <tbody id="eventsBody"><tr><td colspan="6" class="empty-row">No events yet</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════
+         PANEL 4 : SYSTEM STATUS
+    ══════════════════════════════════════════════ -->
+    <section class="panel hidden" id="panel-status">
+
+      <div class="status-grid">
+        <div class="status-card" id="sc-api">
+          <div class="sc-icon">⚡</div>
+          <div class="sc-label">Flask API Server</div>
+          <div class="sc-value" id="sv-api">Checking…</div>
+        </div>
+        <div class="status-card" id="sc-iot">
+          <div class="sc-icon">📡</div>
+          <div class="sc-label">IoT Device (ESP32)</div>
+          <div class="sc-value" id="sv-iot">Checking…</div>
+        </div>
+        <div class="status-card" id="sc-model">
+          <div class="sc-icon">🧠</div>
+          <div class="sc-label">DenseNet121 Model</div>
+          <div class="sc-value" id="sv-model">Checking…</div>
+        </div>
+        <div class="status-card" id="sc-db">
+          <div class="sc-icon">🗄</div>
+          <div class="sc-label">SQLite Database</div>
+          <div class="sc-value" id="sv-db">Checking…</div>
+        </div>
+      </div>
+
+      <!-- DB stats -->
+      <div class="panel-row">
+        <div class="card db-stat-card">
+          <div class="db-number" id="dbSensor">—</div>
+          <div class="db-label">Sensor Readings</div>
+        </div>
+        <div class="card db-stat-card">
+          <div class="db-number" id="dbEvents">—</div>
+          <div class="db-label">Irrigation Events</div>
+        </div>
+        <div class="card db-stat-card">
+          <div class="db-number" id="dbDetections">—</div>
+          <div class="db-label">Disease Detections</div>
+        </div>
+      </div>
+
+      <!-- System log -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-icon">📟</span><h3>System Log</h3>
+          <button class="btn btn-sm btn-outline" id="clearLog">Clear</button>
+        </div>
+        <div class="log-console" id="logConsole">
+          <div class="log-line log-info">[SYSTEM] CP-SAS Dashboard loaded.</div>
+        </div>
+      </div>
+
+      <!-- Arduino/ESP32 firmware reference -->
+      <div class="card">
+        <div class="card-header"><span class="card-icon">🔌</span><h3>ESP32 / Arduino Firmware Reference</h3></div>
+        <div class="code-block" id="firmwareRef">
+<pre>// ── ESP32 HTTP POST to Flask API (30-second interval) ──────────
+
+#include <Wire.h>
+#include <LiquidCrystal_I2C.h>
+#include <DHT.h>
+#include <ESP8266WiFi.h>
+#include <ESP8266HTTPClient.h>
+
+#define DHTPIN D6
+#define DHTTYPE DHT11
+
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+DHT dht(DHTPIN, DHTTYPE);
+
+// WiFi credentials
+const char* ssid = "Sk";
+const char* password = "9113172651";
+
+// Flask server URL (CHANGE THIS!)
+const char* serverName = "http://10.24.212.228:5000/api/sensor-data";
+
+int relayPin = D5;
+int sensorPin = A0;
+
+void setup() {
+  Serial.begin(9600);
+
+  pinMode(relayPin, OUTPUT);
+  digitalWrite(relayPin, HIGH); // Pump OFF (active LOW)
+
+  lcd.init();
+  lcd.backlight();
+
+  dht.begin();
+
+  // Connect WiFi
+  WiFi.begin(ssid, password);
+  lcd.setCursor(0, 0);
+  lcd.print("Connecting WiFi");
+
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500);
+    Serial.print(".");
+  }
+
+  lcd.clear();
+  lcd.print("WiFi Connected");
+  delay(2000);
+}
+
+void loop() {
+
+  int moisture = analogRead(sensorPin);
+  float humidity = dht.readHumidity();
+  float temp = dht.readTemperature();
+
+  // LCD display
+  lcd.clear();
+
+  lcd.setCursor(0, 0);
+  lcd.print("T:");
+  lcd.print(temp);
+  lcd.print(" H:");
+  lcd.print(humidity);
+
+  lcd.setCursor(0, 1);
+  lcd.print("M:");
+  lcd.print(moisture);
+
+  // Motor control (active LOW relay)
+  if (moisture > 500) {
+    digitalWrite(relayPin, LOW);   // ON
+    lcd.print(" ON");
+  } else {
+    digitalWrite(relayPin, HIGH);  // OFF
+    lcd.print(" OFF");
+  }
+
+  // ✅ Send data to backend
+  if (WiFi.status() == WL_CONNECTED) {
+    WiFiClient client;
+    HTTPClient http;
+
+    http.begin(client, serverName);
+    http.addHeader("Content-Type", "application/json");
+
+    String jsonData = "{";
+    jsonData += "\"temperature_c\": " + String(temp) + ",";
+    jsonData += "\"humidity_pct\": " + String(humidity) + ",";
+    jsonData += "\"moisture_pct\": " + String(moisture);
+    jsonData += "}";
+
+    int httpResponseCode = http.POST(jsonData);
+
+    Serial.print("HTTP Response: ");
+    Serial.println(httpResponseCode);
+
+    http.end();
+  }
+
+  delay(5000); // send every 5 sec
+}
+</pre>
+        </div>
+      </div>
+    </section>
+  </div><!-- /panels-container -->
+</main>
+
+<!-- Toast notification -->
+<div class="toast hidden" id="toast">
+  <span class="toast-icon" id="toastIcon"></span>
+  <span id="toastMsg"></span>
+</div>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+{
+  "Apple__black_rot": {"symptoms":"Dark lesions and fruit rot observed.","treatme+nt":"Apply fungicide and remove infected parts.","cultural":"Ensure proper sanitation and drainage.","precautions":"Avoid excess moisture and monitor regularly."},
+  "Apple__healthy": {"symptoms":"No visible disease symptoms.","treatment":"No treatment required.","cultural":"Maintain proper irrigation and nutrition.","precautions":"Regular monitoring."},
+  "Apple__rust": {"symptoms":"Orange powdery spots on leaves.","treatment":"Apply fungicide.","cultural":"Improve air circulation.","precautions":"Avoid humid conditions."},
+  "Apple__scab": {"symptoms":"Dark scabby lesions on leaves.","treatment":"Use protective fungicides.","cultural":"Remove fallen debris.","precautions":"Use resistant varieties."},
+
+  "Cassava__bacterial_blight": {"symptoms":"Water-soaked lesions turning brown.","treatment":"Apply copper bactericide.","cultural":"Ensure proper spacing.","precautions":"Avoid working in wet fields."},
+  "Cassava__brown_streak_disease": {"symptoms":"Brown streaks on stems and roots.","treatment":"Remove infected plants.","cultural":"Use resistant varieties.","precautions":"Use certified planting material."},
+  "Cassava__green_mottle": {"symptoms":"Green mottling on leaves.","treatment":"Control insect vectors.","cultural":"Maintain field hygiene.","precautions":"Use disease-free cuttings."},
+  "Cassava__healthy": {"symptoms":"Healthy foliage with no damage.","treatment":"No treatment required.","cultural":"Maintain irrigation and nutrients.","precautions":"Regular monitoring."},
+  "Cassava__mosaic_disease": {"symptoms":"Mosaic patterns and leaf distortion.","treatment":"Remove infected plants.","cultural":"Use resistant varieties.","precautions":"Control whiteflies."},
+
+  "Cherry__healthy": {"symptoms":"Healthy plant growth.","treatment":"No treatment needed.","cultural":"Maintain proper care.","precautions":"Regular inspection."},
+  "Cherry__powdery_mildew": {"symptoms":"White powdery growth on leaves.","treatment":"Apply sulfur fungicide.","cultural":"Ensure sunlight exposure.","precautions":"Avoid overcrowding."},
+
+  "Chili__healthy": {"symptoms":"No disease symptoms.","treatment":"No treatment required.","cultural":"Maintain irrigation.","precautions":"Monitor regularly."},
+  "Chili__leaf curl": {"symptoms":"Leaves curl and become distorted.","treatment":"Control insect vectors.","cultural":"Use resistant varieties.","precautions":"Manage whiteflies."},
+  "Chili__leaf spot": {"symptoms":"Brown spots on leaves.","treatment":"Apply fungicide.","cultural":"Avoid overhead watering.","precautions":"Remove infected leaves."},
+  "Chili__whitefly": {"symptoms":"Yellowing leaves with insects present.","treatment":"Use insecticides or neem oil.","cultural":"Maintain hygiene.","precautions":"Monitor pest population."},
+  "Chili__yellowish": {"symptoms":"Yellowing of leaves.","treatment":"Improve nutrition and pest control.","cultural":"Maintain soil fertility.","precautions":"Avoid nutrient deficiency."},
+
+  "Coffee__cercospora_leaf_spot": {"symptoms":"Brown circular spots on leaves.","treatment":"Apply fungicide.","cultural":"Ensure shade balance.","precautions":"Avoid water stress."},
+  "Coffee__healthy": {"symptoms":"Healthy leaves and growth.","treatment":"No treatment needed.","cultural":"Maintain shade and irrigation.","precautions":"Regular inspection."},
+  "Coffee__red_spider_mite": {"symptoms":"Yellow speckling on leaves.","treatment":"Apply miticide.","cultural":"Maintain humidity balance.","precautions":"Monitor pest activity."},
+  "Coffee__rust": {"symptoms":"Orange rust pustules on leaves.","treatment":"Apply fungicide.","cultural":"Improve airflow.","precautions":"Avoid humidity."},
+
+  "Corn__common_rust": {"symptoms":"Reddish pustules on leaves.","treatment":"Apply fungicide if severe.","cultural":"Grow resistant varieties.","precautions":"Monitor humidity."},
+  "Corn__gray_leaf_spot": {"symptoms":"Gray rectangular lesions.","treatment":"Use fungicide.","cultural":"Crop rotation.","precautions":"Avoid dense planting."},
+  "Corn__healthy": {"symptoms":"Healthy green leaves.","treatment":"No treatment required.","cultural":"Maintain irrigation.","precautions":"Monitor regularly."},
+  "Corn__northern_leaf_blight": {"symptoms":"Long gray lesions on leaves.","treatment":"Apply fungicide.","cultural":"Use resistant hybrids.","precautions":"Avoid moisture buildup."},
+
+  "Cucumber__diseased": {"symptoms":"Leaf discoloration and spots.","treatment":"Apply fungicide or pesticide.","cultural":"Ensure spacing.","precautions":"Avoid excess moisture."},
+  "Cucumber__healthy": {"symptoms":"Healthy leaves.","treatment":"No treatment needed.","cultural":"Maintain irrigation.","precautions":"Regular monitoring."},
+
+  "Gauva__diseased": {"symptoms":"Leaf spots and fruit damage.","treatment":"Apply fungicide.","cultural":"Maintain hygiene.","precautions":"Remove infected parts."},
+  "Gauva__healthy": {"symptoms":"Healthy growth.","treatment":"No treatment needed.","cultural":"Proper irrigation.","precautions":"Monitor regularly."},
+
+  "Grape__black_measles": {"symptoms":"Dark spots on leaves and fruit.","treatment":"Apply fungicide.","cultural":"Prune infected parts.","precautions":"Avoid moisture."},
+  "Grape__black_rot": {"symptoms":"Black rot on fruits.","treatment":"Apply fungicide.","cultural":"Remove infected debris.","precautions":"Avoid humidity."},
+  "Grape__healthy": {"symptoms":"Healthy vines.","treatment":"No treatment needed.","cultural":"Maintain pruning.","precautions":"Monitor regularly."},
+  "Grape__leaf_blight_(isariopsis_leaf_spot)": {"symptoms":"Brown leaf lesions.","treatment":"Apply fungicide.","cultural":"Improve airflow.","precautions":"Avoid wet foliage."},
+
+  "Jamun__diseased": {"symptoms":"Leaf spots and discoloration observed.","treatment":"Apply fungicide and remove infected parts.","cultural":"Maintain proper spacing and hygiene.","precautions":"Avoid excess moisture and monitor regularly."},
+  "Jamun__healthy": {"symptoms":"No visible disease symptoms.","treatment":"No treatment required.","cultural":"Maintain irrigation and nutrition.","precautions":"Regular monitoring."},
+
+  "Lemon__diseased": {"symptoms":"Yellowing leaves and lesions.","treatment":"Apply suitable fungicide or bactericide.","cultural":"Ensure proper drainage and spacing.","precautions":"Avoid waterlogging."},
+  "Lemon__healthy": {"symptoms":"Healthy green leaves.","treatment":"No treatment needed.","cultural":"Maintain balanced nutrition.","precautions":"Monitor regularly."},
+
+  "Mango__diseased": {"symptoms":"Leaf spots and fruit damage.","treatment":"Apply fungicide spray.","cultural":"Prune infected branches.","precautions":"Avoid humidity buildup."},
+  "Mango__healthy": {"symptoms":"Healthy foliage and growth.","treatment":"No treatment required.","cultural":"Maintain irrigation and pruning.","precautions":"Regular inspection."},
+
+  "Peach__bacterial_spot": {"symptoms":"Dark spots on leaves and fruit.","treatment":"Apply copper bactericide.","cultural":"Ensure spacing and airflow.","precautions":"Avoid wet conditions."},
+  "Peach__healthy": {"symptoms":"No disease symptoms.","treatment":"No treatment needed.","cultural":"Maintain good practices.","precautions":"Monitor regularly."},
+
+  "Pepper_bell__bacterial_spot": {"symptoms":"Small dark lesions on leaves.","treatment":"Apply bactericide spray.","cultural":"Avoid overhead irrigation.","precautions":"Use certified seeds."},
+  "Pepper_bell__healthy": {"symptoms":"Healthy plant growth.","treatment":"No treatment required.","cultural":"Maintain irrigation.","precautions":"Regular monitoring."},
+
+  "Pomegranate__diseased": {"symptoms":"Leaf spots and fruit cracking.","treatment":"Apply fungicide.","cultural":"Ensure proper pruning.","precautions":"Avoid excess moisture."},
+  "Pomegranate__healthy": {"symptoms":"Healthy plant with no symptoms.","treatment":"No treatment required.","cultural":"Maintain soil fertility.","precautions":"Regular monitoring."},
+
+  "Potato__early_blight": {"symptoms":"Brown concentric spots on leaves.","treatment":"Apply fungicide.","cultural":"Crop rotation and spacing.","precautions":"Avoid leaf wetness."},
+  "Potato__healthy": {"symptoms":"Healthy green foliage.","treatment":"No treatment needed.","cultural":"Maintain irrigation.","precautions":"Monitor regularly."},
+  "Potato__late_blight": {"symptoms":"Water-soaked lesions turning dark.","treatment":"Apply fungicide immediately.","cultural":"Ensure drainage.","precautions":"Avoid humidity."},
+
+  "Rice__brown_spot": {"symptoms":"Brown spots on leaves.","treatment":"Apply fungicide.","cultural":"Improve nutrition.","precautions":"Use certified seeds."},
+  "Rice__healthy": {"symptoms":"Healthy rice crop.","treatment":"No treatment required.","cultural":"Maintain irrigation.","precautions":"Monitor regularly."},
+  "Rice__hispa": {"symptoms":"Scraped leaf surface and damage.","treatment":"Apply insecticide.","cultural":"Maintain field hygiene.","precautions":"Monitor pest activity."},
+  "Rice__leaf_blast": {"symptoms":"Diamond-shaped lesions.","treatment":"Apply fungicide.","cultural":"Avoid excess nitrogen.","precautions":"Ensure drainage."},
+  "Rice__neck_blast": {"symptoms":"Rot at neck region of panicle.","treatment":"Apply fungicide.","cultural":"Balanced fertilization.","precautions":"Monitor closely."},
+
+  "Soybean__bacterial_blight": {"symptoms":"Water-soaked leaf spots.","treatment":"Apply bactericide.","cultural":"Avoid dense planting.","precautions":"Use clean seeds."},
+  "Soybean__caterpillar": {"symptoms":"Chewed leaves and larvae.","treatment":"Apply biological pesticide.","cultural":"Encourage predators.","precautions":"Inspect regularly."},
+  "Soybean__diabrotica_speciosa": {"symptoms":"Leaf damage and holes.","treatment":"Apply insecticide.","cultural":"Crop rotation.","precautions":"Monitor pests."},
+  "Soybean__downy_mildew": {"symptoms":"Yellow patches with mold.","treatment":"Apply fungicide.","cultural":"Improve airflow.","precautions":"Avoid humidity."},
+  "Soybean__healthy": {"symptoms":"Healthy plant growth.","treatment":"No treatment required.","cultural":"Maintain fertility.","precautions":"Monitor regularly."},
+  "Soybean__mosaic_virus": {"symptoms":"Mosaic leaf patterns.","treatment":"Remove infected plants.","cultural":"Use resistant varieties.","precautions":"Control vectors."},
+  "Soybean__powdery_mildew": {"symptoms":"White powdery growth.","treatment":"Apply fungicide.","cultural":"Ensure sunlight.","precautions":"Avoid overcrowding."},
+  "Soybean__rust": {"symptoms":"Brown pustules on leaves.","treatment":"Apply fungicide.","cultural":"Spacing and airflow.","precautions":"Avoid humidity."},
+  "Soybean__southern_blight": {"symptoms":"Wilting and stem rot.","treatment":"Apply fungicide.","cultural":"Improve drainage.","precautions":"Avoid waterlogging."},
+
+  "Strawberry___leaf_scorch": {"symptoms":"Leaf edges appear scorched.","treatment":"Apply fungicide.","cultural":"Remove infected leaves.","precautions":"Avoid moisture."},
+  "Strawberry__healthy": {"symptoms":"Healthy green leaves.","treatment":"No treatment required.","cultural":"Maintain irrigation.","precautions":"Monitor regularly."},
+
+  "Sugarcane__bacterial_blight": {"symptoms":"Leaf streaks and drying.","treatment":"Apply bactericide.","cultural":"Field sanitation.","precautions":"Avoid wet conditions."},
+  "Sugarcane__healthy": {"symptoms":"Healthy crop growth.","treatment":"No treatment required.","cultural":"Maintain irrigation.","precautions":"Regular monitoring."},
+  "Sugarcane__red_rot": {"symptoms":"Red discoloration inside stem.","treatment":"Remove infected plants.","cultural":"Crop rotation.","precautions":"Use resistant varieties."},
+  "Sugarcane__red_stripe": {"symptoms":"Red streaks on leaves.","treatment":"Apply fungicide.","cultural":"Maintain hygiene.","precautions":"Monitor fields."},
+  "Sugarcane__rust": {"symptoms":"Rust pustules on leaves.","treatment":"Apply fungicide.","cultural":"Improve airflow.","precautions":"Avoid humidity."},
+
+  "Tea__algal_leaf": {"symptoms":"Green algal patches on leaves.","treatment":"Apply copper fungicide.","cultural":"Prune affected parts.","precautions":"Avoid shade excess."},
+  "Tea__anthracnose": {"symptoms":"Dark lesions on leaves.","treatment":"Apply fungicide.","cultural":"Remove infected debris.","precautions":"Avoid wet conditions."},
+  "Tea__bird_eye_spot": {"symptoms":"Circular spots with dark margins.","treatment":"Apply fungicide.","cultural":"Maintain spacing.","precautions":"Monitor regularly."},
+  "Tea__brown_blight": {"symptoms":"Brown patches on leaves.","treatment":"Apply fungicide.","cultural":"Improve drainage.","precautions":"Avoid humidity."},
+  "Tea__healthy": {"symptoms":"Healthy tea leaves.","treatment":"No treatment required.","cultural":"Maintain pruning.","precautions":"Monitor regularly."},
+  "Tea__red_leaf_spot": {"symptoms":"Red spots on leaves.","treatment":"Apply fungicide.","cultural":"Ensure airflow.","precautions":"Avoid moisture."},
+
+  "Tomato__bacterial_spot": {"symptoms":"Dark leaf spots.","treatment":"Apply bactericide.","cultural":"Avoid overhead watering.","precautions":"Use clean seeds."},
+  "Tomato__early_blight": {"symptoms":"Brown concentric spots.","treatment":"Apply fungicide.","cultural":"Crop rotation.","precautions":"Avoid wet leaves."},
+  "Tomato__healthy": {"symptoms":"Healthy plant growth.","treatment":"No treatment required.","cultural":"Maintain irrigation.","precautions":"Monitor regularly."},
+  "Tomato__late_blight": {"symptoms":"Water-soaked lesions.","treatment":"Apply fungicide.","cultural":"Ensure drainage.","precautions":"Avoid humidity."},
+  "Tomato__leaf_mold": {"symptoms":"Yellow spots with mold.","treatment":"Apply fungicide.","cultural":"Improve airflow.","precautions":"Avoid humidity."},
+  "Tomato__mosaic_virus": {"symptoms":"Mosaic patterns on leaves.","treatment":"Remove infected plants.","cultural":"Use resistant varieties.","precautions":"Control vectors."},
+  "Tomato__septoria_leaf_spot": {"symptoms":"Small circular spots.","treatment":"Apply fungicide.","cultural":"Remove infected leaves.","precautions":"Avoid wet conditions."},
+  "Tomato__spider_mites_(two_spotted_spider_mite)": {"symptoms":"Yellow speckling and webbing.","treatment":"Apply miticide.","cultural":"Maintain humidity.","precautions":"Monitor pests."},
+  "Tomato__target_spot": {"symptoms":"Dark target-like spots.","treatment":"Apply fungicide.","cultural":"Spacing and airflow.","precautions":"Avoid moisture."},
+  "Tomato__yellow_leaf_curl_virus": {"symptoms":"Leaf curling and yellowing.","treatment":"Control whiteflies.","cultural":"Use resistant varieties.","precautions":"Monitor pests."},
+
+  "Wheat__brown_rust": {"symptoms":"Brown rust pustules.","treatment":"Apply fungicide.","cultural":"Use resistant varieties.","precautions":"Avoid humidity."},
+  "Wheat__healthy": {"symptoms":"Healthy crop.","treatment":"No treatment required.","cultural":"Maintain irrigation.","precautions":"Monitor regularly."},
+  "Wheat__septoria": {"symptoms":"Leaf blotches with dark spots.","treatment":"Apply fungicide.","cultural":"Crop rotation.","precautions":"Avoid dense planting."},
+  "Wheat__yellow_rust": {"symptoms":"Yellow stripe pustules.","treatment":"Apply fungicide.","cultural":"Use resistant seeds.","precautions":"Monitor humidity."}
+
+}
